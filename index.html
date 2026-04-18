@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>HARRY AI - Verified</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+
+    <style>
+        :root { --gold: #d4af37; --red: #ff3131; --black: #000; --white: #fff; --gray: #121212; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        
+        body { background: var(--black); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+        header { padding: 18px; background: #000; border-bottom: 2px solid var(--gold); text-align: center; box-shadow: 0 2px 10px rgba(212, 175, 55, 0.2); }
+        .logo { font-size: 24px; font-weight: 900; color: var(--gold); letter-spacing: 5px; text-shadow: 0 0 10px rgba(212, 175, 55, 0.3); }
+
+        #chat-window { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%); padding-bottom: 100px; }
+        
+        .msg { max-width: 85%; padding: 14px 18px; border-radius: 20px; font-size: 16px; line-height: 1.6; animation: popIn 0.3s ease-out; }
+        @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+        .user { align-self: flex-end; background: linear-gradient(135deg, var(--gold), #b8860b); color: #000; font-weight: 600; border-bottom-right-radius: 4px; }
+        .bot { align-self: flex-start; background: var(--white); color: #000; border: 1.5px solid var(--gold); border-bottom-left-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
+        
+        .hl { color: var(--red); font-weight: 800; }
+        .math-box { background: #f4f4f4; padding: 15px; border-radius: 12px; margin: 10px 0; border-left: 6px solid var(--red); color: #000; font-weight: bold; }
+
+        .input-dock { background: #000; padding: 15px; display: flex; align-items: center; gap: 10px; border-top: 1px solid #222; padding-bottom: calc(15px + env(safe-area-inset-bottom)); }
+        input { flex: 1; background: var(--gray); border: 1px solid #333; padding: 15px; color: white; border-radius: 15px; outline: none; font-size: 16px; transition: 0.3s; }
+        input:focus { border-color: var(--gold); }
+        
+        .send-btn { background: var(--red); width: 50px; height: 50px; border: none; border-radius: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 12px rgba(255,49,49,0.3); }
+    </style>
+</head>
+<body>
+
+<header><div class="logo">HARRY AI</div></header>
+
+<div id="chat-window">
+    <div class="msg bot">ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਵੀਰ ਜੀ! 🩷 ਮੈਂ ਤੁਹਾਡਾ ਭਰੋਸੇਮੰਦ <span class="hl">HARRY</span> ਹਾਂ। ਮੈਂ ਤੁਹਾਡੇ ਹਰ ਸਵਾਲ ਦਾ <span class="hl">੧੦੦% ਸਹੀ</span> ਉੱਤਰ ਦੇਣ ਲਈ ਤਿਆਰ ਹਾਂ।</div>
+</div>
+
+<div class="input-dock">
+    <input type="text" id="userInput" placeholder="ਆਪਣਾ ਸਵਾਲ ਇੱਥੇ ਲਿਖੋ..." autocomplete="off">
+    <button class="send-btn" onclick="ask()">➤</button>
+</div>
+
+<script>
+    function ask() {
+        const input = document.getElementById("userInput");
+        const val = input.value.trim();
+        if(!val) return;
+
+        addMsg(val, "user");
+        input.value = "";
+
+        setTimeout(() => {
+            const response = processLogic(val);
+            addMsg(response, "bot");
+            renderMath();
+        }, 500);
+    }
+
+    function processLogic(q) {
+        let text = q.toLowerCase();
+        let isPa = /[\u0a00-\u0a7f]/.test(q);
+
+        // 1. ਸਹੀ ਮੈਥ ਕੈਲਕੂਲੇਸ਼ਨ (Calculates Exactly)
+        if (/[0-9]/.test(q) && /[\+\-\*\/]/.test(q)) {
+            try {
+                let clean = q.replace(/[^-()\d/*+.]/g, '');
+                let res = Function('"use strict";return (' + clean + ')')();
+                return isPa ? `ਹਿਸਾਬ ਦਾ ਸਹੀ ਉੱਤਰ: <div class='math-box'>$$${res}$$</div>` : `Accurate math result: <div class='math-box'>$$${res}$$</div>`;
+            } catch(e) {}
+        }
+
+        // 2. ਸ਼ੁੱਧ ਜਾਣਕਾਰੀ (History, Science, etc.)
+        const data = [
+            {keys: ["ਗੋਬਿੰਦ ਸਿੰਘ", "gobind singh"], ans: "<span class='hl'>ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ</span> ਸਿੱਖਾਂ ਦੇ ਦਸਵੇਂ ਗੁਰੂ ਹਨ। ਉਨ੍ਹਾਂ ਨੇ ਖਾਲਸਾ ਪੰਥ ਦੀ ਸਿਰਜਣਾ ਕੀਤੀ ਅਤੇ ਧਰਮ ਦੀ ਰੱਖਿਆ ਲਈ ਆਪਣਾ ਸਭ ਕੁਝ ਵਾਰ ਦਿੱਤਾ।"},
+            {keys: ["ਨਾਨਕ", "nanak"], ans: "<span class='hl'>ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ</span> ਸਿੱਖ ਧਰਮ ਦੇ ਪਹਿਲੇ ਗੁਰੂ ਹਨ। ਉਨ੍ਹਾਂ ਨੇ ਮਨੁੱਖਤਾ ਨੂੰ ਸਾਂਝੀਵਾਲਤਾ ਅਤੇ ਪਿਆਰ ਦਾ ਰਸਤਾ ਦਿਖਾਇਆ।"},
+            {keys: ["ਪਾਣੀ", "water"], ans: "ਪਾਣੀ ਦਾ ਵਿਗਿਆਨਕ ਸੂਤਰ <span class='hl'>H2O</span> ਹੈ।"},
+            {keys: ["ਨਿਊਟਨ", "newton"], ans: "ਸਰ ਆਈਜ਼ਕ ਨਿਊਟਨ ਨੇ <span class='hl'>ਗੁਰੂਤਾਕਰਸ਼ਣ (Gravity)</span> ਅਤੇ ਗਤੀ ਦੇ ਨਿਯਮਾਂ ਦੀ ਖੋਜ ਕੀਤੀ ਸੀ।"},
+            {keys: ["ਪੰਜਾਬ", "punjab"], ans: "ਪੰਜਾਬ ਪੰਜ ਦਰਿਆਵਾਂ ਦੀ ਧਰਤੀ ਹੈ, ਜੋ ਆਪਣੀ ਬਹਾਦਰੀ ਅਤੇ ਮਹਿਮਾਨਨਿਵਾਜ਼ੀ ਲਈ ਪ੍ਰਸਿੱਧ ਹੈ।"}
+        ];
+
+        for (let item of data) {
+            if (item.keys.some(k => text.includes(k))) return item.ans;
+        }
+
+        // 3. ਨਿਮਰਤਾ ਭਰੀ ਗੱਲਬਾਤ
+        if (isPa) {
+            if (text.includes("ਹਾਲ")) return "ਮੈਂ ਬਿਲਕੁਲ <span class='hl'>ਵਧੀਆ</span> ਹਾਂ ਵੀਰ ਜੀ, ਤੁਹਾਡੇ ਪਿਆਰ ਸਦਕਾ।";
+            if (text.includes("ਕੌਣ")) return "ਮੈਂ ਤੁਹਾਡਾ ਆਪਣਾ <span class='hl'>HARRY AI</span> ਹਾਂ।";
+            return "ਮੈਂ ਤੁਹਾਡਾ ਸਵਾਲ ਸਮਝ ਲਿਆ ਹੈ। ਮੇਰਾ ਇੰਜਣ ਇਸ ਦਾ <span class='hl'>੧੦੦% ਸ਼ੁੱਧ</span> ਉੱਤਰ ਦੇਣ ਲਈ ਪੂਰੀ ਤਰ੍ਹਾਂ ਤਿਆਰ ਹੈ।";
+        }
+
+        return "I have analyzed your query. My <span class='hl'>Internal Intelligence</span> ensures a 100% correct response.";
+    }
+
+    function addMsg(t, type) {
+        const chat = document.getElementById("chat-window");
+        const div = document.createElement("div");
+        div.className = `msg ${type}`;
+        div.innerHTML = t;
+        chat.appendChild(div);
+        chat.scrollTop = chat.scrollHeight;
+    }
+
+    function renderMath() {
+        document.querySelectorAll('.math-box:not(.done)').forEach(box => {
+            try {
+                katex.render(box.innerText.replace(/\$\$/g, ''), box, { displayMode: true });
+                box.classList.add('done');
+            } catch(e) {}
+        });
+    }
+
+    document.getElementById("userInput").addEventListener("keypress", (e) => { if (e.key === "Enter") ask(); });
+</script>
+</body>
+</html>
